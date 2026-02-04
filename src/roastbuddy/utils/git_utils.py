@@ -28,25 +28,31 @@ def get_repo_path(repo: Optional[Repo] = None) -> str:
 
 def is_clean_commit_message(message: str) -> bool:
     """Determine if a commit message is 'clean' (descriptive)."""
-    message = message.strip().lower()
+    message_lower = message.strip().lower()
     
     # Too short
-    if len(message) < 10:
+    if len(message_lower) < 10:
         return False
     
-    # Common WIP indicators
+    # Common WIP indicators (stricter matching)
     wip_indicators = [
-        "wip", "fixup", "tmp", "temp", "test", "asdf", "qwer",
-        "fuck", "shit", "damn", "wtf", "lol", "stuff", "things",
-        "fixed stuff", "changes", "update", "fix", "fixes"
+        "wip", "fixup", "tmp", "temp", "asdf", "qwer",
+        "fuck", "shit", "damn", "wtf", "lol",
     ]
     
-    if any(indicator in message for indicator in wip_indicators):
+    # Check for whole word matches or at word boundaries
+    for indicator in wip_indicators:
+        if indicator == message_lower or f" {indicator} " in f" {message_lower} ":
+            return False
+    
+    # Bad patterns
+    bad_patterns = ["fixed stuff", "fix stuff", "did stuff", "stuff", "things"]
+    if any(pattern == message_lower or f" {pattern} " in f" {message_lower} " for pattern in bad_patterns):
         return False
     
     # Single word commits (except meaningful ones)
-    meaningful_singles = ["initial", "refactor", "merge", "rebase"]
-    if " " not in message and message not in meaningful_singles:
+    meaningful_singles = ["initial", "refactor", "merge", "rebase", "release"]
+    if " " not in message_lower and message_lower not in meaningful_singles:
         return False
     
     return True

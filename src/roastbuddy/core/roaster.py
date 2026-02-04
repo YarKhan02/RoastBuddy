@@ -3,7 +3,7 @@
 import random
 from rich.console import Console
 from rich.panel import Panel
-from roastbuddy.utils.git_utils import find_git_repo, get_last_commit
+from roastbuddy.utils.git_utils import find_git_repo, get_last_commit, get_repo_path
 from roastbuddy.utils.copilot_utils import (
     is_copilot_available,
     generate_roast_with_copilot,
@@ -13,7 +13,7 @@ from roastbuddy.utils.copilot_utils import (
 from roastbuddy.templates.roast_templates import ROAST_TEMPLATES, get_roast_category
 from roastbuddy.templates.praise_templates import PRAISE_TEMPLATES, get_praise_category
 from roastbuddy.core.config import get_config_value
-from roastbuddy.core.database import add_interaction, get_repo_path
+from roastbuddy.core.database import add_interaction
 
 console = Console()
 
